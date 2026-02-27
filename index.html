@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style.css"> <title>Login | Wayne Enterprises</title>
+</head>
+  <title>Login | Wayne Enterprises</title>
+</head>
+<body>
+  
+  <div class="login-container">
+    <img src="https://images8.alphacoders.com/463/thumb-1920-463477.jpg" alt="Bat Logo" style="width: 150px; margin-bottom: 20px; filter: drop-shadow(0 0 10px #ffcc00);">
+    
+    <h1>Welcome to Gotham</h1>
+    <p>Identity required to enter the Batcave.</p>
+
+    <div class="login-form">
+      <form action="/submit_login" method="post">
+        <label for="username">Access Code (Username):</label>
+        <input type="text" id="username" name="username" class="sound-input" placeholder="User ID..." required>
+        
+        <label for="password">Encryption Key (Password):</label>
+        <input type="password" id="password" name="password" class="sound-input" placeholder="••••••••" required>
+        
+        <button type="submit">Initialize Login</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Audio fix: We use a 'try/catch' so the error doesn't crash your site
+    const metalSound = new Audio('keyboard.wav'); 
+
+    const inputs = document.querySelectorAll('.sound-input');
+    const loginBtn = document.querySelector('button');
+    
+    inputs.forEach(input => {
+      input.addEventListener('keydown', () => {
+        metalSound.currentTime = 0; 
+        // Browsers require a click before sound plays. 
+        // Once the user clicks an input box, this will start working.
+        metalSound.play().catch(e => console.log("Waiting for user interaction..."));
+      });
+    });
+
+    loginBtn.addEventListener('click', (event) => {
+    // 1. Prevent the default form refresh
+    event.preventDefault(); 
+
+    // 2. Play the final 'click' sound
+    metalSound.play();
+
+    // 3. Optional: Add a small delay so the user hears the sound 
+    // and feels like the "Bat-Computer" is processing
+    setTimeout(() => {
+        window.location.href = "home.html"; // Redirects to your main page
+    }, 500); });
+
+  </script>
+
+</body>
+</html>

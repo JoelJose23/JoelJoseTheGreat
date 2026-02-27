@@ -1,0 +1,104 @@
+.hud-body {
+  flex-direction: column; /* Stack top-nav above main-interface */
+  justify-content: flex-start;
+  background: radial-gradient(circle, #0a0a0a 0%, #000 100%);
+  overflow: hidden;
+}
+
+.top-nav {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 40px;
+  border-bottom: 1px solid rgba(255, 204, 0, 0.3);
+  font-family: 'Courier New', Courier, monospace;
+  color: #ffcc00;
+  font-size: 12px;
+}
+
+.main-interface {
+  display: flex;
+  width: 95%;
+  height: 80vh;
+  margin-top: 20px;
+  gap: 20px;
+}
+
+.hud-module {
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 204, 0, 0.5);
+  box-shadow: inset 0 0 15px rgba(255, 204, 0, 0.1);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.side-bar { flex: 1; }
+.center-display { flex: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+/* The Scanline Animation */
+.scanline {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: rgba(255, 204, 0, 0.2);
+  animation: scan 4s linear infinite;
+}
+
+@keyframes scan {
+  0% { top: 0; }
+  100% { top: 100%; }
+}
+
+.data-grid {
+  display: flex;
+  gap: 30px;
+  margin: 30px 0;
+  font-family: monospace;
+}
+
+.data-item {
+  border-left: 3px solid #ffcc00;
+  padding-left: 10px;
+}
+
+.online {
+  color: #00ff00;
+  text-shadow: 0 0 5px #00ff00;
+}
+
+/* 1. Make the categories slightly interactive */
+.skill-category {
+  padding: 10px;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.skill-category:hover {
+  background: rgba(255, 204, 0, 0.05); /* Very subtle yellow tint */
+  border: 1px solid rgba(255, 204, 0, 0.3);
+  box-shadow: 0 0 15px rgba(255, 204, 0, 0.1);
+  transform: translateY(-2px); /* Slight lift effect */
+}
+
+/* 2. Highlight individual list items on hover */
+.skill-category li {
+  transition: all 0.2s ease;
+  cursor: default;
+}
+
+.skill-category li:hover {
+  color: #fff; /* Turn text white when focused */
+  text-shadow: 0 0 8px #ffcc00; /* Neon glow effect */
+  padding-left: 20px; /* Slight slide to the right */
+}
+
+/* 3. Enhance the Headers on hover */
+.skill-category h2 {
+  transition: letter-spacing 0.3s ease;
+}
+
+.skill-category:hover h2 {
+  letter-spacing: 2px; /* Expanding text effect */
+  color: #ffcc00;
+}
